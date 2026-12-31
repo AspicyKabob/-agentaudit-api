@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Correct CrewAI examples to import `AgentAuditObserver` from `agentaudit` and use current CrewAI `task_callback` wiring
+- Align marketing copy, security pages, pack counts, and pricing cards with actual defaults and shipped features
+
 ### Added
 - Tenant-isolation regression coverage for organization-owned resources and audit agents
 - Revoked API-key and production CORS security regression tests

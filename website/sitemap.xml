@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://agentaudit.online/sample-report.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://agentaudit.online/docs.html</loc>
     <lastmod>2026-06-28</lastmod>
     <changefreq>weekly</changefreq>

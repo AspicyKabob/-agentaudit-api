@@ -176,11 +176,20 @@ audit.log(
 The CrewAI observer (`agentaudit.crewai`) automatically manages trace IDs and parent span IDs:
 
 ```python
+from crewai import Crew
 from agentaudit import AgentAuditObserver
 
 observer = AgentAuditObserver(api_key="aa_key", crew_name="My Crew")
-# trace_id is generated automatically in on_crew_start
-# every event shares the same trace_id with proper parent_span_id linking
+
+def on_task_end(task_output):
+    observer.on_task_end(task_output, output=getattr(task_output, "raw", str(task_output)))
+
+crew = Crew(agents=[...], tasks=[...], task_callback=on_task_end)
+observer.on_crew_start(crew)
+result = crew.kickoff()
+observer.on_crew_end(crew, output=getattr(result, "raw", str(result)))
+# Current CrewAI uses task_callback, not Crew(callbacks=...).
+# Enable a pack or blocking rule first; packs flag by default.
 ```
 
 ## Documentation

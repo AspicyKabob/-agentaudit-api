@@ -22,8 +22,19 @@ Thumbs.db
 
 # Local test/seed data files
 log*.json
+login*.json
 seed*.json
 seed-key.json
+k.json
+l.json
+t.json
+ig.json
+ih.json
+pf.json
+pi.json
+patch.json
+patch2.json
+.agent-handoff.md
 *.sql.gz
 backups/
 tmp/
@@ -31,6 +42,7 @@ tmp/
 # Python
 __pycache__/
 *.pyc
+*.egg-info/
 
 # Prisma (keep migrations for production deploy)
 # prisma/migrations/

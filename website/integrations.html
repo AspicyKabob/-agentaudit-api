@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Integrations — AgentAudit</title>
-  <meta name="description" content="Drop-in integrations for CrewAI, LangChain, AutoGPT, and OpenAI. Real-time guardrails + distributed tracing in one line of code.">
+  <meta name="description" content="Integrations for CrewAI, LangChain, AutoGPT, and OpenAI. Check agent outputs and export audit trails.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agentaudit.online/integrations.html">
   <link rel="canonical" href="https://agentaudit.online/integrations.html">
   <meta property="og:title" content="Integrations — AgentAudit">
-  <meta property="og:description" content="Drop-in integrations for CrewAI, LangChain, AutoGPT, and OpenAI. Real-time guardrails + distributed tracing in one line of code.">
+  <meta property="og:description" content="Integrations for CrewAI, LangChain, AutoGPT, and OpenAI. Check agent outputs and export audit trails.">
   <meta property="og:image" content="https://agentaudit.online/assets/og-image.png">
   <meta property="og:image:alt" content="AgentAudit — AI compliance monitoring">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Integrations — AgentAudit">
-  <meta name="twitter:description" content="Drop-in integrations for CrewAI, LangChain, AutoGPT, and OpenAI. Real-time guardrails + distributed tracing in one line of code.">
+  <meta name="twitter:description" content="Integrations for CrewAI, LangChain, AutoGPT, and OpenAI. Check agent outputs and export audit trails.">
   <meta name="twitter:image" content="https://agentaudit.online/assets/og-image.png">
   <meta name="twitter:image:alt" content="AgentAudit — AI compliance monitoring">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230c0c0c'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Georgia,serif' font-size='60' font-weight='bold' font-style='italic' fill='%23dc2626'%3EA%3C/text%3E%3C/svg%3E">
@@ -299,9 +299,9 @@
   <main class="integrations-page">
     <section class="integration-hero">
       <div class="container">
-        <span class="section-badge">Zero-Config Setup</span>
-        <h1>One line to guard <span class="gradient-text">every agent</span></h1>
-        <p>Drop-in integrations for CrewAI, LangChain, AutoGPT, and OpenAI. Real-time guardrails, automatic audit logging, and distributed tracing — no refactoring required.</p>
+        <span class="section-badge">Integrations</span>
+        <h1>Connect your agent stack</h1>
+        <p>Handlers and wrappers for CrewAI, LangChain, AutoGPT, and OpenAI. Create an API key and enable rules first. Guardrails record decisions; your app withholds blocked output.</p>
       </div>
     </section>
 
@@ -314,7 +314,7 @@
             <span class="badge">Callback Handler</span>
           </div>
           <p class="integration-desc">
-            Pass a single callback to any LangChain LLM, chain, or agent. Every prompt, response, tool call, and chain step is automatically audited with <code>traceId</code> propagation. Guardrails block violations before the output reaches the next link in the chain.
+            Pass a callback to any LangChain LLM, chain, or agent. Prompts, responses, tool calls, and chain steps are audited with <code>traceId</code> propagation. After you configure blocking rules, the handler raises <code>ComplianceViolation</code> so your app can withhold the output.
           </p>
           <div class="install-cmd">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -338,7 +338,7 @@ llm.invoke(<span class="code-str">"What is the weather?"</span>)
 <span class="code-kw">print</span>(handler.trace_id)  <span class="code-comment"># "trace-uuid-123"</span></code></pre>
           </div>
           <div class="integration-meta">
-            <span><span class="dot"></span> Guardrails enabled by default</span>
+            <span><span class="dot"></span> Checks run after you enable rules</span>
             <span><span class="dot green"></span> Distributed tracing auto-linked</span>
             <span><span class="dot yellow"></span> Raises ComplianceViolation on block</span>
           </div>
@@ -351,35 +351,45 @@ llm.invoke(<span class="code-str">"What is the weather?"</span>)
             <span class="badge">Observer</span>
           </div>
           <p class="integration-desc">
-            Add one observer to your Crew. Every crew start, task execution, agent action, and crew end is logged with a shared <code>traceId</code> and <code>parentSpanId</code> linking. If any task output violates a rule, the crew halts before delivery.
+            Import <code>AgentAuditObserver</code> from <code>agentaudit</code>. Current CrewAI uses <code>task_callback</code>, not <code>Crew(callbacks=...)</code>. Call the observer around <code>kickoff()</code>. If a blocking rule matches and <code>guard=True</code>, the observer raises <code>ComplianceViolationCrewAI</code>.
           </p>
           <div class="install-cmd">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             pip install agentaudit-client
           </div>
           <div class="integration-code">
-            <pre><code><span class="code-kw">from</span> crewai <span class="code-kw">import</span> Crew, Agent, Task
-<span class="code-kw">from</span> agentaudit_crewai <span class="code-kw">import</span> AgentAuditObserver
+            <pre><code><span class="code-kw">from</span> crewai <span class="code-kw">import</span> Crew
+<span class="code-kw">from</span> agentaudit <span class="code-kw">import</span> AgentAuditObserver, ComplianceViolationCrewAI
 
 observer = AgentAuditObserver(
     api_key=<span class="code-str">"aa_your_key_here"</span>,
     crew_name=<span class="code-str">"Research Crew"</span>,
-    guard=<span class="code-kw">True</span>   <span class="code-comment"># Block violations automatically</span>
+    guard=<span class="code-kw">True</span>
 )
+
+<span class="code-kw">def</span> on_task_end(task_output):
+    observer.on_task_end(
+        task_output,
+        output=<span class="code-kw">getattr</span>(task_output, <span class="code-str">"raw"</span>, str(task_output)),
+    )
 
 crew = Crew(
     agents=[researcher, writer],
     tasks=[task1, task2],
-    callbacks=[observer]
+    task_callback=on_task_end
 )
 
-crew.kickoff()
-<span class="code-comment"># Every task traced, violations blocked, full chain queryable</span></code></pre>
+observer.on_crew_start(crew)
+<span class="code-kw">try</span>:
+    result = crew.kickoff()
+    observer.on_crew_end(crew, output=<span class="code-kw">getattr</span>(result, <span class="code-str">"raw"</span>, str(result)))
+<span class="code-kw">except</span> ComplianceViolationCrewAI <span class="code-kw">as</span> e:
+    <span class="code-kw">print</span>(<span class="code-str">f"Blocked: {e.violations}"</span>)</code></pre>
           </div>
           <div class="integration-meta">
-            <span><span class="dot"></span> Guardrails enabled by default</span>
-            <span><span class="dot green"></span> Auto traceId + parentSpanId linking</span>
-            <span><span class="dot yellow"></span> Catch ComplianceViolation to handle blocks</span>
+            <span><span class="dot"></span> guard=True checks task and crew outputs</span>
+            <span><span class="dot green"></span> Shared traceId after on_crew_start</span>
+            <span><span class="dot yellow"></span> Catch ComplianceViolationCrewAI to handle blocks</span>
           </div>
         </div>
 
@@ -420,7 +430,7 @@ logger = AgentAuditAutoGPT(
     t.log_action(<span class="code-str">"execute"</span>, prompt=<span class="code-str">"Search"</span>, response=<span class="code-str">"Found 3"</span>)</code></pre>
           </div>
           <div class="integration-meta">
-            <span><span class="dot"></span> Guardrails enabled by default</span>
+            <span><span class="dot"></span> Checks run after you enable rules</span>
             <span><span class="dot green"></span> Trace linking across all actions</span>
             <span><span class="dot yellow"></span> Decorator or context manager</span>
           </div>
@@ -482,7 +492,7 @@ HEADERS = {
 
     r = requests.post(AGENTAUDIT_URL, json=payload, headers=HEADERS, timeout=3)
     result = r.json()
-    <span class="code-kw">if</span> result.get(<span class="code-str">"blocked"</span>):
+    <span class="code-kw">if</span> result.get(<span class="code-str">"enforcementAction"</span>) == <span class="code-str">"block"</span>:
         <span class="code-kw">raise</span> Exception(<span class="code-str">f"Compliance block: {result['complianceFlags']}"</span>)
     <span class="code-kw">return</span> result</code></pre>
             </div>
@@ -508,7 +518,7 @@ HEADERS = {
     }
   );
   <span class="code-kw">const</span> data = <span class="code-kw">await</span> res.json();
-  <span class="code-kw">if</span> (data.blocked) <span class="code-kw">throw new</span> Error(<span class="code-str">`Blocked: ${data.complianceFlags.join(', ')}`</span>);
+  <span class="code-kw">if</span> (data.enforcementAction === <span class="code-str">'block'</span>) <span class="code-kw">throw new</span> Error(<span class="code-str">`Blocked: ${data.complianceFlags.join(', ')}`</span>);
   <span class="code-kw">return</span> data;
 }</code></pre>
             </div>
@@ -516,7 +526,7 @@ HEADERS = {
           <div class="integration-meta">
             <span><span class="dot green"></span> Any language, any runtime</span>
             <span><span class="dot"></span> Batch up to 50 logs per request</span>
-            <span><span class="dot yellow"></span> Check <code>blocked: true</code> to enforce guardrails</span>
+            <span><span class="dot yellow"></span> Check <code>enforcementAction: "block"</code> to enforce guardrails</span>
           </div>
         </div>
 
@@ -596,12 +606,12 @@ curl -X POST https://agentaudit.online/api/v1/audit-logs \
   }'</span>
 
 <span class="code-comment"># Response</span>
-<span class="code-comment"># { "id": "...", "complianceFlags": [], "blocked": false, "traceId": "..." }</span>
-<span class="code-comment"># If blocked: true, discard the response before delivery.</span></code></pre>
+<span class="code-comment"># { "id": "...", "complianceFlags": [], "enforcementAction": "allow", "traceId": "..." }</span>
+<span class="code-comment"># If enforcementAction is "block", discard the response before delivery.</span></code></pre>
             </div>
           </div>
           <div class="integration-meta">
-            <span><span class="dot"></span> Guardrails enabled by default</span>
+            <span><span class="dot"></span> Checks run after you enable rules</span>
             <span><span class="dot green"></span> Chat + completion + embedding coverage</span>
             <span><span class="dot yellow"></span> Trace per API call</span>
           </div>
@@ -612,7 +622,7 @@ curl -X POST https://agentaudit.online/api/v1/audit-logs \
     <section class="quick-start">
       <div class="container">
         <h2>Choose your <span class="gradient-text">stack</span></h2>
-        <p>All integrations share the same base: circuit breakers, retry with backoff, batch logging, and fail-open / fail-closed configuration. Pick the pattern that fits your codebase.</p>
+        <p>Python and TypeScript clients retry transient HTTP failures. If the API is unavailable, SDK calls raise. Constructor <code>fail_open</code> flags are currently unused, so failed checks fail closed unless your code catches the error. Enable rules before expecting flags or blocks.</p>
         <div class="qs-grid">
           <div class="qs-card">
             <h4>LangChain</h4>
@@ -621,7 +631,7 @@ curl -X POST https://agentaudit.online/api/v1/audit-logs \
           </div>
           <div class="qs-card">
             <h4>CrewAI</h4>
-            <p>Add an observer to your Crew. All tasks, agents, and outputs traced with shared trace IDs.</p>
+            <p>Wire <code>AgentAuditObserver</code> through CrewAI <code>task_callback</code> and call start/end around <code>kickoff()</code>.</p>
             <a href="#crewai">View setup &rarr;</a>
           </div>
           <div class="qs-card">
@@ -651,7 +661,7 @@ curl -X POST https://agentaudit.online/api/v1/audit-logs \
           <div class="logo">
             <span class="logo-text"><span class="logo-a">A</span>gentAudit</span>
           </div>
-          <p>The audit layer AI agents desperately need. Built for the $47B agent economy.</p>
+          <p>Check agent outputs for sensitive data and export an audit trail for every workflow.</p>
           <div class="social-links">            <a href="https://github.com/AspicyKabob/-agentaudit-api" target="_blank" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>          </div>
         </div>
         <div class="footer-links">
@@ -671,8 +681,7 @@ curl -X POST https://agentaudit.online/api/v1/audit-logs \
         <div class="footer-links">
           <h4>Company</h4>
           <a href="https://github.com/AspicyKabob/-agentaudit-api/blob/main/ROADMAP.md" target="_blank">Roadmap</a>
-          <a href="https://github.com/AspicyKabob/-agentaudit-api" target="_blank">About</a>
-          <a href="mailto:support@agentaudit.online?subject=Careers Inquiry">Careers</a>
+          <a href="index.html#founder">About</a>
           <a href="mailto:support@agentaudit.online">Email support</a>
         </div>
         <div class="footer-links">
@@ -690,7 +699,7 @@ curl -X POST https://agentaudit.online/api/v1/audit-logs \
           <a href="acceptable-use.html">Acceptable Use</a>
           <a href="data-retention.html">Data Retention</a>
         </div>
-        <p>&copy; 2026 AgentAudit. All rights reserved. Built with care for the agent economy.</p>
+        <p>&copy; 2026 AgentAudit. MIT-licensed public beta. Self-hostable.</p>
       </div>
     </div>
   </footer>

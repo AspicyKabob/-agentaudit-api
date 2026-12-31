@@ -116,7 +116,7 @@
       <p>We may also disclose data if required by law, regulation, or valid legal process, or to protect our rights, users, or the public.</p>
 
       <h2 id="security">Security</h2>
-      <p>We use TLS for data in transit and follow industry practices for data at rest. Passwords are hashed with bcrypt. API keys are hashed and never stored in plaintext. Custom validators execute in an isolated V8 environment. Customer webhooks are validated to block private, loopback, and metadata IP targets.</p>
+      <p>We use TLS for data in transit and follow industry practices for data at rest. Passwords are hashed with bcrypt. API keys are stored as HMAC-SHA256 digests and never stored in plaintext. Custom validators execute in an isolated V8 environment. Customer webhooks are validated to block private, loopback, and metadata IP targets.</p>
       <p>Despite these measures, no online service is perfectly secure. Please report security concerns to <a href="mailto:support@agentaudit.online">support@agentaudit.online</a>.</p>
 
       <h2 id="retention">Retention</h2>
@@ -147,7 +147,7 @@
           <div class="logo">
             <span class="logo-text"><span class="logo-a">A</span>gentAudit</span>
           </div>
-          <p>The audit layer AI agents desperately need. Built for the $47B agent economy.</p>
+          <p>Check agent outputs for sensitive data and export an audit trail for every workflow.</p>
         </div>
         <div class="footer-links">
           <h4>Product</h4>
@@ -166,8 +166,7 @@
         <div class="footer-links">
           <h4>Company</h4>
           <a href="https://github.com/AspicyKabob/-agentaudit-api/blob/main/ROADMAP.md" target="_blank">Roadmap</a>
-          <a href="https://github.com/AspicyKabob/-agentaudit-api" target="_blank">About</a>
-          <a href="mailto:support@agentaudit.online?subject=Careers Inquiry">Careers</a>
+          <a href="index.html#founder">About</a>
           <a href="mailto:support@agentaudit.online">Email support</a>
         </div>
         <div class="footer-links">
@@ -185,7 +184,7 @@
           <a href="acceptable-use.html">Acceptable Use</a>
           <a href="data-retention.html">Data Retention</a>
         </div>
-        <p>&copy; 2026 AgentAudit. All rights reserved. Built with care for the agent economy.</p>
+        <p>&copy; 2026 AgentAudit. MIT-licensed public beta. Self-hostable.</p>
       </div>
     </div>
   </footer>
