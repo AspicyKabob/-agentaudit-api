@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgentAudit — Stop AI Compliance Violations Before They Happen</title>
-  <meta name="description" content="Real-time guardrails for AI agents. Block PII, policy violations, and risky outputs before they reach users. Drop-in SDK for LangChain, CrewAI, AutoGPT, OpenAI, and custom agents.">
+  <title>AgentAudit — Check agent outputs and export an audit trail</title>
+  <meta name="description" content="Check agent outputs for sensitive data and export an audit trail for every workflow. SDKs for LangChain, CrewAI, AutoGPT, OpenAI, and custom agents.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agentaudit.online/">
   <link rel="canonical" href="https://agentaudit.online/">
-  <meta property="og:title" content="AgentAudit — Stop AI Compliance Violations Before They Happen">
-  <meta property="og:description" content="Real-time guardrails for AI agents. Block PII, policy violations, and risky outputs before they reach users.">
+  <meta property="og:title" content="AgentAudit — Check agent outputs and export an audit trail">
+  <meta property="og:description" content="Check agent outputs for sensitive data and export an audit trail for every workflow.">
   <meta property="og:image" content="https://agentaudit.online/assets/og-image.png">
   <meta property="og:image:alt" content="AgentAudit — AI compliance monitoring">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="AgentAudit — Stop AI Compliance Violations Before They Happen">
-  <meta name="twitter:description" content="Real-time guardrails for AI agents. Block PII, policy violations, and risky outputs before they reach users.">
+  <meta name="twitter:title" content="AgentAudit — Check agent outputs and export an audit trail">
+  <meta name="twitter:description" content="Check agent outputs for sensitive data and export an audit trail for every workflow.">
   <meta name="twitter:image" content="https://agentaudit.online/assets/og-image.png">
   <meta name="twitter:image:alt" content="AgentAudit — AI compliance monitoring">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230c0c0c'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Georgia,serif' font-size='60' font-weight='bold' font-style='italic' fill='%23dc2626'%3EA%3C/text%3E%3C/svg%3E">
@@ -63,15 +63,15 @@
       <div class="hero-content">
         <div class="hero-badge animate-in">
           <span class="badge-pulse"></span>
-          <span class="badge-text">Real-Time Guardrails — Intercept Before Delivery</span>
+          <span class="badge-text">Public beta — PII checks and exportable audit trails</span>
         </div>
         <h1 class="hero-title animate-in" data-delay="100">
-          Stop AI Compliance<br>
-          <span class="gradient-text">Violations Before They Happen</span>
+          Check agent outputs.<br>
+          <span class="gradient-text">Export the audit trail.</span>
         </h1>
         <p class="hero-subtitle animate-in" data-delay="200">
-          Block PII, forbidden keywords, and policy violations in real-time.
-          Drop-in SDK for LangChain, CrewAI, AutoGPT, OpenAI, and custom agents. One line to guard every output.
+          Check agent outputs for sensitive data and export an audit trail for every workflow.
+          SDKs for LangChain, CrewAI, AutoGPT, OpenAI, and custom agents. A new organization starts with no rules, so you enable a pack or create a blocking rule before anything is stopped.
         </p>
         <div class="hero-cta animate-in" data-delay="300">
           <a href="#signup" class="btn btn-primary btn-lg" id="hero-cta-signup">
@@ -101,8 +101,8 @@
             <div class="stat-label">Compliance Packs</div>
           </div>
           <div class="stat">
-            <div class="stat-value">Audit-Ready</div>
-            <div class="stat-label">Compliance</div>
+            <div class="stat-value">CSV/JSON</div>
+            <div class="stat-label">Report export</div>
           </div>
         </div>
       </div>
@@ -122,7 +122,7 @@
             <span class="prompt">$</span> <span class="command">pip install agentaudit-client</span>
           </div>
           <div class="terminal-line output">
-            <span class="success">✓</span> Installed agentaudit v1.0.0
+            <span class="success">✓</span> Installed agentaudit-client v1.0.6
           </div>
           <div class="terminal-line">
             <span class="prompt">$</span> <span class="command">python -c "</span>
@@ -158,7 +158,7 @@
             <span class="error">✗</span> Violations: [<span class="code-str">'CRITICAL_pii_detect_SSN'</span>]
           </div>
           <div class="terminal-line output">
-            <span class="success">→</span> Output was intercepted. Alert sent. Agent halted.
+            <span class="success">→</span> Block decision returned. Your app withholds the output.
           </div>
           <div class="terminal-line">
             <span class="cursor"></span>
@@ -173,7 +173,7 @@
       <div class="demo-header">
         <span class="section-badge">Live Demo</span>
         <h2>Try the guardrail — <span class="gradient-text">no signup required</span></h2>
-        <p>Paste agent output below. Our client-side simulator runs the same PII and keyword checks as the real API.</p>
+        <p>Paste agent output below. This client-side simulator shows sample PII and keyword checks. The hosted API only evaluates rules you install; a fresh organization allows everything until you add rules.</p>
       </div>
       <div class="demo-presets">
         <span class="demo-presets-label">Try an example:</span>
@@ -206,7 +206,7 @@
       <div class="demo-legend">
         <span><span class="demo-dot allowed"></span> Clean — no violations</span>
         <span><span class="demo-dot flagged"></span> Flagged — warning, review required</span>
-        <span><span class="demo-dot blocked"></span> Blocked — critical violation, output halted</span>
+        <span><span class="demo-dot blocked"></span> Blocked — critical rule matched; your app must withhold the output</span>
       </div>
     </div>
   </section>
@@ -230,7 +230,7 @@
       <div class="section-header">
         <span class="section-badge">Features</span>
         <h2>Everything you need for<br><span class="gradient-text">agent compliance</span></h2>
-        <p>Built for teams that take AI governance seriously</p>
+        <p>Check agent outputs for sensitive data and export an audit trail for every workflow.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card" data-num="01">
@@ -253,7 +253,7 @@
             </svg>
           </div>
           <h3>Real-Time Guardrails</h3>
-          <p>Intercept agent outputs before they reach users. Block PII, forbidden keywords, and policy violations in milliseconds. Not just log them after the fact.</p>
+          <p>Send agent output to AgentAudit before delivery. After you install rules, matching PII, keywords, and policy checks are recorded. Blocking happens only when a rule or policy is set to block and your app honors that decision.</p>
           <a href="features.html#guardrails" class="feature-link">Learn more →</a>
         </div>
         <div class="feature-card" data-num="03">
@@ -264,8 +264,8 @@
               <path d="M13.73 21a2 2 0 01-3.46 0"/>
             </svg>
           </div>
-          <h3>Instant Blocking + Alerts</h3>
-          <p>When a violation is detected, the output is stopped in its tracks. Email or webhook notifications sent instantly — no surprises at audit time.</p>
+          <h3>Flags, optional blocks, and alerts</h3>
+          <p>Installed packs flag matches by default. Set a rule or policy to block when you want a stop decision. Email or webhook notifications can fire on violations after you configure them.</p>
           <a href="features.html#alerts" class="feature-link">Learn more →</a>
         </div>
         <div class="feature-card" data-num="04">
@@ -289,8 +289,8 @@
               <path d="M7 11V7a5 5 0 0110 0v4"/>
             </svg>
           </div>
-          <h3>Enterprise Security</h3>
-          <p>PostgreSQL-backed with row-level isolation, encrypted at rest, and full audit trails. Ready for compliance frameworks.</p>
+          <h3>Org-scoped audit logs</h3>
+          <p>PostgreSQL-backed logs isolated by organization, API keys stored as HMAC-SHA256 digests, and exportable trails. Public beta: no SOC 2 or HIPAA attestation.</p>
           <a href="features.html#security" class="feature-link">Learn more →</a>
         </div>
         <div class="feature-card" data-num="06">
@@ -315,7 +315,7 @@
       <div class="code-text">
         <span class="section-badge">5-Minute Setup</span>
         <h2>Drop-in integration for <br><span class="gradient-text">real-time guardrails</span></h2>
-        <p>One line of code. Automatic interception. Block violations before they reach users.</p>
+        <p>Install the SDK, create an API key, then enable a rule pack or blocking rule. Your code checks the decision before delivery.</p>
         <div class="code-tabs">
           <button class="code-tab active" data-tab="python">Python</button>
           <button class="code-tab" data-tab="typescript">TypeScript</button>
@@ -335,7 +335,7 @@
 <span class="code-comment"># Initialize with your API key</span>
 audit = agentaudit.AgentAudit(api_key=<span class="code-str">"aa_live_..."</span>)
 
-<span class="code-comment"># Guardrail: intercept and block violations before delivery</span>
+<span class="code-comment"># Guardrail: returns a decision. Blocking requires a configured block rule.</span>
 result = audit.guardrail(
   action=<span class="code-str">"prompt_submitted"</span>,
   prompt=<span class="code-str">"User: My SSN is 123-45-6789"</span>,
@@ -345,14 +345,14 @@ result = audit.guardrail(
 if not result.allowed:
   raise ValueError(<span class="code-str">"Output blocked: "</span> + <span class="code-str">", "</span>.join(result.violations))
 
-<span class="code-comment"># Violations blocked. Clean output delivered to user.</span></code></pre><pre class="tab-content" data-tab="typescript"><code data-filename="agent.ts"><span class="code-kw">import</span> { AgentAudit } <span class="code-kw">from</span> <span class="code-str">'agentaudit-client'</span>;
+<span class="code-comment"># If a block rule matched, withhold the output. Otherwise deliver it.</span></code></pre><pre class="tab-content" data-tab="typescript"><code data-filename="agent.ts"><span class="code-kw">import</span> { AgentAudit } <span class="code-kw">from</span> <span class="code-str">'agentaudit-client'</span>;
 
 <span class="code-comment">// Initialize with your API key</span>
 const audit = new AgentAudit({
   apiKey: <span class="code-str">'aa_live_...'</span>
 });
 
-<span class="code-comment">// Guardrail: intercept and block violations before delivery</span>
+<span class="code-comment">// Guardrail: returns a decision. Blocking requires a configured block rule.</span>
 const result = await audit.guardrail({
   action: <span class="code-str">'prompt_submitted'</span>,
   prompt: <span class="code-str">'User: My SSN is 123-45-6789'</span>,
@@ -363,7 +363,7 @@ if (!result.allowed) {
   throw new Error(<span class="code-str">'Output blocked: '</span> + result.violations.join(<span class="code-str">', '</span>));
 }
 
-<span class="code-comment">// Violations blocked. Clean output delivered to user.</span></code></pre><pre class="tab-content" data-tab="curl"><code data-filename="guard.sh">curl -X POST https://agentaudit.online/api/v1/audit-logs \
+<span class="code-comment">// If a block rule matched, withhold the output. Otherwise deliver it.</span></code></pre><pre class="tab-content" data-tab="curl"><code data-filename="guard.sh">curl -X POST https://agentaudit.online/api/v1/audit-logs \
   -H <span class="code-str">"X-API-Key: aa_live_..."</span> \
   -H <span class="code-str">"Content-Type: application/json"</span> \
   -d '{
@@ -384,9 +384,9 @@ if (!result.allowed) {
   <section class="frameworks">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Zero-Config Integrations</span>
-        <h2>Drop-in SDKs for every stack</h2>
-        <p>One line of code. No refactoring. Works with whatever framework you already use.</p>
+        <span class="section-badge">Framework integrations</span>
+        <h2>SDKs for common agent stacks</h2>
+        <p>Install a pack or create rules first. Then attach the handler, observer, or wrapper for your framework.</p>
       </div>
       <div class="framework-tabs">
         <div class="framework-tabs-header">
@@ -408,23 +408,31 @@ llm = ChatOpenAI(model=<span class="code-str">"gpt-4o"</span>, callbacks=[AgentA
 llm.invoke(<span class="code-str">"What is the weather?"</span>)
 <span class="code-comment"># Automatically logged + guarded</span></code></pre>
 
-          <pre class="fw-content" data-fw="crewai"><code><span class="code-kw">from</span> crewai <span class="code-kw">import</span> Crew, Agent, Task
-<span class="code-kw">from</span> agentaudit_crewai <span class="code-kw">import</span> AgentAuditObserver
+          <pre class="fw-content" data-fw="crewai"><code><span class="code-kw">from</span> crewai <span class="code-kw">import</span> Crew
+<span class="code-kw">from</span> agentaudit <span class="code-kw">import</span> AgentAuditObserver, ComplianceViolationCrewAI
 
-<span class="code-comment"># One line to audit entire crew execution</span>
 observer = AgentAuditObserver(
     api_key=<span class="code-str">"aa_your_key_here"</span>,
     crew_name=<span class="code-str">"Research Crew"</span>,
-    guard=<span class="code-kw">True</span>  <span class="code-comment"># Block violations automatically</span>
+    guard=<span class="code-kw">True</span>
 )
+
+<span class="code-kw">def</span> on_task_end(task_output):
+    observer.on_task_end(task_output, output=<span class="code-kw">getattr</span>(task_output, <span class="code-str">"raw"</span>, str(task_output)))
 
 crew = Crew(
     agents=[researcher, writer],
     tasks=[task1, task2],
-    callbacks=[observer]
+    task_callback=on_task_end
 )
-crew.kickoff()
-<span class="code-comment"># Every task traced, violations blocked</span></code></pre>
+
+observer.on_crew_start(crew)
+<span class="code-kw">try</span>:
+    result = crew.kickoff()
+    observer.on_crew_end(crew, output=<span class="code-kw">getattr</span>(result, <span class="code-str">"raw"</span>, str(result)))
+<span class="code-kw">except</span> ComplianceViolationCrewAI <span class="code-kw">as</span> e:
+    <span class="code-kw">print</span>(<span class="code-str">f"Blocked: {e.violations}"</span>)
+<span class="code-comment"># Enable a pack or blocking rule first. CrewAI has no Crew(callbacks=...) field.</span></code></pre>
 
           <pre class="fw-content" data-fw="autogpt"><code><span class="code-kw">from</span> agentaudit <span class="code-kw">import</span> AgentAuditAutoGPT, ComplianceViolationAutoGPT
 
@@ -455,7 +463,7 @@ response = client.chat_completions_create(
 )
 <span class="code-comment"># Every call traced, violations blocked</span></code></pre>
         </div>
-        <div class="framework-note"><span class="badge">Copy. Paste. Done.</span> Zero configuration required.</div>
+        <div class="framework-note"><span class="badge">Setup required</span> Create an API key and enable rules before expecting flags or blocks. If the API is unavailable, SDK calls raise and the agent run fails closed unless you catch the error.</div>
       </div>
     </div>
   </section>
@@ -481,7 +489,6 @@ response = client.chat_completions_create(
             <ul class="pricing-features">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>5,000 audit logs / month</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Up to 3 agents</span></li>
-              <li class="coming-soon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>7/30/90-day cleanup <span class="coming-soon-tag">Coming soon</span></span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Basic compliance rules</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Email support</span></li>
             </ul>
@@ -502,7 +509,6 @@ response = client.chat_completions_create(
             <ul class="pricing-features">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>50,000 audit logs / month</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Up to 25 agents</span></li>
-              <li class="coming-soon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>7/30/90-day cleanup <span class="coming-soon-tag">Coming soon</span></span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Advanced compliance rules</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Webhook alerts</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Priority support</span></li>
@@ -524,8 +530,6 @@ response = client.chat_completions_create(
             <ul class="pricing-features">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>250,000 audit logs / month</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Unlimited agents</span></li>
-              <li class="coming-soon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>7/30/90-day cleanup <span class="coming-soon-tag">Coming soon</span></span></li>
-              <li class="coming-soon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Advanced analytics <span class="coming-soon-tag">Coming soon</span></span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Priority support</span></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Custom integrations</span></li>
             </ul>
@@ -560,20 +564,19 @@ response = client.chat_completions_create(
   <section class="rule-packs" id="packs">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">One-Click Compliance</span>
+        <span class="section-badge">Rule packs</span>
         <h2>Pre-built rule packs</h2>
-        <p>No configuration required. Pick your industry, click activate, done.</p>
+        <p>Install a pack from the dashboard or API. Packs flag matches by default; set a rule to block if you want a stop decision. A new organization has no packs installed.</p>
       </div>
       <div class="packs-grid">
         <div class="pack-card">
           <h3>Healthcare (HIPAA)</h3>
           <div class="pack-rules">
             <span>SSN</span>
-            <span>PHI</span>
-            <span>Medical IDs</span>
-            <span>HIPAA keywords</span>
+            <span>Phone</span>
+            <span>Email</span>
           </div>
-          <p>Detects patient identifiers, medical record numbers, and HIPAA-sensitive terms.</p>
+          <p>Flags SSNs, phone numbers, and emails. This is a detection pack, not a HIPAA certification.</p>
           <a href="/dashboard.html" class="btn btn-primary btn-sm">Activate Pack</a>
         </div>
         <div class="pack-card">
@@ -588,17 +591,6 @@ response = client.chat_completions_create(
           <a href="/dashboard.html" class="btn btn-primary btn-sm">Activate Pack</a>
         </div>
         <div class="pack-card">
-          <h3>AI Safety &amp; Content Moderation</h3>
-          <div class="pack-rules">
-            <span>Toxicity</span>
-            <span>Bias detection</span>
-            <span>PII leaks</span>
-            <span>Prompt injection</span>
-          </div>
-          <p>Flags harmful outputs, jailbreak attempts, and model-exploitation patterns in real-time.</p>
-          <a href="/dashboard.html" class="btn btn-primary btn-sm">Activate Pack</a>
-        </div>
-        <div class="pack-card">
           <h3>Data Protection (GDPR/CCPA)</h3>
           <div class="pack-rules">
             <span>Emails</span>
@@ -606,8 +598,46 @@ response = client.chat_completions_create(
             <span>Addresses</span>
             <span>GDPR keywords</span>
           </div>
-          <p>Protects PII and flags data privacy policy violations automatically.</p>
+          <p>Flags emails, phone numbers, and addresses after you install the pack.</p>
           <a href="/dashboard.html" class="btn btn-primary btn-sm">Activate Pack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sample-report" id="sample-report">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Sample report</span>
+        <h2>See an exported audit trail</h2>
+        <p>Synthetic data only. This is the shape of a JSON/CSV export after a few guarded workflow events.</p>
+      </div>
+      <div class="sample-report-card">
+        <p>The sample includes allowed, flagged, and blocked events from a fictional support crew. No real customer data is included.</p>
+        <div class="hero-cta">
+          <a href="sample-report.html" class="btn btn-primary">View sample report</a>
+          <a href="assets/sample-audit-report.json" class="btn btn-glass" download>Download JSON</a>
+        </div>
+        <p class="trust-note">MIT-licensed and self-hostable. AgentAudit is a public beta with no SOC 2 or HIPAA attestation. See the <a href="security.html">security page</a> for how keys and logs are handled.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="founder" id="founder">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Founder</span>
+        <h2>Built by Ty Evans at WVU</h2>
+        <p>AgentAudit is a solo project. Use the GitHub profile below; photo and LinkedIn are not published yet.</p>
+      </div>
+      <div class="founder-card">
+        <div class="founder-photo-placeholder" role="img" aria-label="Placeholder for founder photo">
+          Photo placeholder<br>Ty Evans
+        </div>
+        <div class="founder-copy">
+          <p>Built by Ty Evans, a West Virginia University student and solo founder. AgentAudit started as a hosted checkpoint for agent outputs: detect sensitive data, record what happened, and export a report.</p>
+          <p><a href="https://github.com/AspicyKabob" target="_blank" rel="noopener">GitHub: AspicyKabob</a></p>
+          <p class="founder-linkedin-placeholder">LinkedIn: <span>placeholder — add profile URL</span></p>
         </div>
       </div>
     </div>
@@ -617,15 +647,15 @@ response = client.chat_completions_create(
     <div class="cta-glow"></div>
     <div class="container">
       <div class="cta-content">
-        <h2>Block violations before they reach users</span></h2>
-        <p>Start guarding every agent output in under 60 seconds. Free for side projects.</p>
+        <h2>Start with a free organization</h2>
+        <p>Create an account, mint an API key, then install a pack or blocking rule before you send agent traffic.</p>
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="cta-signup">
             <span>Create Free Account</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
-        <p class="signup-note">No credit card required. Start auditing in 60 seconds.</p>
+        <p class="signup-note">No credit card required. Rules are not enabled automatically.</p>
       </div>
     </div>
   </section>
@@ -638,7 +668,7 @@ response = client.chat_completions_create(
           <div class="logo">
             <span class="logo-text"><span class="logo-a">A</span>gentAudit</span>
           </div>
-          <p>The audit layer AI agents desperately need. Built for the $47B agent economy.</p>
+          <p>Check agent outputs for sensitive data and export an audit trail for every workflow.</p>
           <div class="social-links">            <a href="https://github.com/AspicyKabob/-agentaudit-api" target="_blank" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>          </div>
         </div>
         <div class="footer-links">
@@ -654,13 +684,13 @@ response = client.chat_completions_create(
           <a href="https://github.com/AspicyKabob/-agentaudit-api" target="_blank">GitHub</a>
           <a href="https://github.com/AspicyKabob/-agentaudit-api/blob/main/docs/self-hosting.md" target="_blank">Self-Hosting</a>
           <a href="integrations.html">Integrations</a>
+          <a href="sample-report.html">Sample report</a>
           <a href="trace-visualizer.html">Trace Visualizer</a>
         </div>
         <div class="footer-links">
           <h4>Company</h4>
           <a href="https://github.com/AspicyKabob/-agentaudit-api/blob/main/ROADMAP.md" target="_blank">Roadmap</a>
-          <a href="https://github.com/AspicyKabob/-agentaudit-api" target="_blank">About</a>
-          <a href="mailto:support@agentaudit.online?subject=Careers Inquiry">Careers</a>
+          <a href="index.html#founder">About</a>
           <a href="mailto:support@agentaudit.online">Email support</a>
         </div>
         <div class="footer-links">
@@ -678,7 +708,7 @@ response = client.chat_completions_create(
           <a href="acceptable-use.html">Acceptable Use</a>
           <a href="data-retention.html">Data Retention</a>
         </div>
-        <p>&copy; 2026 AgentAudit. All rights reserved. Built with care for the agent economy.</p>
+        <p>&copy; 2026 AgentAudit. MIT-licensed public beta. Self-hostable.</p>
       </div>
     </div>
   </footer>

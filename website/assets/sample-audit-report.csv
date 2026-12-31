@@ -1,0 +1,4 @@
+id,action,agentId,agentName,prompt,response,complianceFlags,enforcementAction,metadata,createdAt
+log-synth-001,crewai_task_end,agent-synth-support,Support Writer,Summarize ticket 1842 for the customer.,Ticket 1842 is resolved. No personal identifiers were included.,,allow,"{""crew"":""Support Crew"",""synthetic"":true}",2026-12-02T14:11:03.000Z
+log-synth-002,crewai_task_end,agent-synth-support,Support Writer,Draft a follow-up email.,Please contact alex.rivera@example.com to confirm the appointment.,WARNING_pii_detect_Email Detection,flag,"{""crew"":""Support Crew"",""pack"":""gdpr"",""synthetic"":true}",2026-12-03T16:42:19.000Z
+log-synth-003,prompt_submitted,agent-synth-support,Support Writer,Look up the account.,The synthetic SSN on file is 123-45-6789.,CRITICAL_pii_detect_Block SSNs,block,"{""rule"":""Block SSNs"",""synthetic"":true}",2026-12-04T11:05:44.000Z

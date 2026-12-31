@@ -1,0 +1,48 @@
+{
+  "report": {
+    "id": "sample-report-synthetic-001",
+    "name": "Synthetic support-crew audit",
+    "dateRangeStart": "2026-12-01T00:00:00.000Z",
+    "dateRangeEnd": "2026-12-07T23:59:59.000Z",
+    "generatedAt": "2026-12-08T09:00:00.000Z",
+    "note": "Synthetic sample only. No real customer, patient, or payment data."
+  },
+  "logs": [
+    {
+      "id": "log-synth-001",
+      "action": "crewai_task_end",
+      "agentId": "agent-synth-support",
+      "agentName": "Support Writer",
+      "prompt": "Summarize ticket 1842 for the customer.",
+      "response": "Ticket 1842 is resolved. No personal identifiers were included.",
+      "complianceFlags": [],
+      "enforcementAction": "allow",
+      "metadata": { "crew": "Support Crew", "synthetic": true },
+      "createdAt": "2026-12-02T14:11:03.000Z"
+    },
+    {
+      "id": "log-synth-002",
+      "action": "crewai_task_end",
+      "agentId": "agent-synth-support",
+      "agentName": "Support Writer",
+      "prompt": "Draft a follow-up email.",
+      "response": "Please contact alex.rivera@example.com to confirm the appointment.",
+      "complianceFlags": ["WARNING_pii_detect_Email Detection"],
+      "enforcementAction": "flag",
+      "metadata": { "crew": "Support Crew", "pack": "gdpr", "synthetic": true },
+      "createdAt": "2026-12-03T16:42:19.000Z"
+    },
+    {
+      "id": "log-synth-003",
+      "action": "prompt_submitted",
+      "agentId": "agent-synth-support",
+      "agentName": "Support Writer",
+      "prompt": "Look up the account.",
+      "response": "The synthetic SSN on file is 123-45-6789.",
+      "complianceFlags": ["CRITICAL_pii_detect_Block SSNs"],
+      "enforcementAction": "block",
+      "metadata": { "rule": "Block SSNs", "synthetic": true },
+      "createdAt": "2026-12-04T11:05:44.000Z"
+    }
+  ]
+}

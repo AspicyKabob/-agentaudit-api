@@ -484,25 +484,37 @@ pip install agentaudit-client crewai
 ```
 
 ```python
-from crewai import Crew, Agent, Task
-from agentaudit import AgentAuditObserver
+from crewai import Crew
+from agentaudit import AgentAuditObserver, ComplianceViolationCrewAI
 
 observer = AgentAuditObserver(
     api_key="aa_your_key_here",
     crew_name="Research Crew",
-    guard=True  # Enable real-time blocking
+    guard=True  # Raises if a blocking rule matches
 )
 
+def on_task_end(task_output):
+    observer.on_task_end(
+        task_output,
+        output=getattr(task_output, "raw", str(task_output)),
+    )
+
+# Current CrewAI uses task_callback, not Crew(callbacks=...).
 crew = Crew(
     agents=[researcher, writer],
     tasks=[research_task, write_task],
-    callbacks=[observer]
+    task_callback=on_task_end,
 )
 
-result = crew.kickoff()
-# All tasks automatically audited with trace IDs
-# Violations blocked before delivery
+observer.on_crew_start(crew)
+try:
+    result = crew.kickoff()
+    observer.on_crew_end(crew, output=getattr(result, "raw", str(result)))
+except ComplianceViolationCrewAI as exc:
+    print(f"Blocked: {exc.violations}")
 ```
+
+Install a pack or create a blocking rule first. Packs flag by default. If the AgentAudit API is unavailable, observer calls raise.
 
 ---
 

@@ -3,12 +3,18 @@ from setuptools import setup, find_packages
 setup(
     name="agentaudit-client",
     version="1.0.6",
-    description="Audit & Compliance SDK for AI Agents",
+    description="Hosted PII checks, alerts, and exportable audit trails for LangChain, CrewAI, and OpenAI agents",
     long_description=open("README.md").read(),
     long_description_content_type="text/markdown",
-    author="AgentAudit Team",
+    author="Ty Evans",
     author_email="support@agentaudit.online",
-    url="https://github.com/AspicyKabob/-agentaudit-api",
+    url="https://agentaudit.online",
+    project_urls={
+        "Homepage": "https://agentaudit.online",
+        "Documentation": "https://agentaudit.online/docs.html",
+        "Source": "https://github.com/AspicyKabob/-agentaudit-api",
+    },
+    license="MIT",
     packages=find_packages(),
     install_requires=[
         "requests>=2.25.0",
@@ -30,5 +36,5 @@ setup(
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
     ],
-    keywords="ai agents audit compliance langchain openai autogpt monitoring",
+    keywords="ai agents audit compliance langchain openai autogpt crewai pii guardrails mcp monitoring",
 )

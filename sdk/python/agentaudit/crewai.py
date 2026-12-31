@@ -13,7 +13,7 @@ child events so the full agent chain can be reconstructed via
 
 Example::
 
-    from crewai import Crew, Agent, Task
+    from crewai import Crew
     from agentaudit import AgentAuditObserver
 
     observer = AgentAuditObserver(
@@ -22,13 +22,21 @@ Example::
         guard=True,  # default
     )
 
+    def on_task_end(task_output):
+        observer.on_task_end(
+            task_output,
+            output=getattr(task_output, "raw", str(task_output)),
+        )
+
     crew = Crew(
         agents=[researcher, writer],
         tasks=[research_task, write_task],
-        callbacks=[observer],
+        task_callback=on_task_end,
     )
 
+    observer.on_crew_start(crew)
     result = crew.kickoff()
+    observer.on_crew_end(crew, output=getattr(result, "raw", str(result)))
 """
 
 from __future__ import annotations

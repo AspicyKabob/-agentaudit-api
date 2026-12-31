@@ -39,11 +39,12 @@ it('does not query logs when a report is not available to the tenant', async () 
   });
 });
 
-it.each(['website/index.html', 'website/pricing.html'])('keeps %s plan retention promises consistent and cleanup marked coming soon', file => {
+it.each(['website/index.html', 'website/pricing.html'])('keeps %s plan cards free of unshipped cleanup and analytics promises', file => {
   const content = read(file);
-  expect(content.match(/7\/30\/90-day cleanup/g)).toHaveLength(3);
+  expect(content).not.toMatch(/7\/30\/90-day cleanup/);
+  expect(content).not.toMatch(/Advanced analytics/);
+  expect(content).not.toMatch(/Coming soon/);
   expect(content).not.toMatch(/(?:1-year|7-year|7-day) retention/);
-  expect(content.match(/7\/30\/90-day cleanup <span class="coming-soon-tag">Coming soon/g)).toHaveLength(3);
 });
 
 it('publishes the supported retention contract without promising active cleanup or fixed backup expiry', () => {

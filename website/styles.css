@@ -2116,6 +2116,103 @@ body::after {
   top: 16px;
 }
 
+/* ─── Sample report, founder, trust note ───────────────────────── */
+.sample-report,
+.founder {
+  padding: 100px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.sample-report-card,
+.founder-card {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: 32px;
+}
+
+.sample-report-card p,
+.founder-copy p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.trust-note {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.trust-note a,
+.founder-copy a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.founder-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.founder-photo-placeholder {
+  min-height: 180px;
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 16px;
+}
+
+.founder-linkedin-placeholder span {
+  color: var(--text-muted);
+}
+
+.sample-report-page {
+  padding: 120px 0 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.sample-report-page h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.sample-report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+}
+
+.sample-report-table th,
+.sample-report-table td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sample-report-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 720px) {
+  .founder-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Honour reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
